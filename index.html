@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b766e">
+  <title>قريب | اكتشف ما تحتاجه</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">ق</span><span>قريب<small>كل ما تحتاجه حولك</small></span></a>
+    <nav><a href="#categories">التصنيفات</a><a href="#listings">استكشف</a><a href="#how">كيف يعمل؟</a></nav>
+    <button class="outline-btn" id="addListingBtn">أضف نشاطك</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">دليلك المحلي بطريقة أذكى</span>
+        <h1>ابحث عن احتياجك،<br><em>واكتشف خياراتك.</em></h1>
+        <p>مكان واحد يساعدك على اكتشاف المتاجر والخدمات والمشاريع الصغيرة ومقارنة الخيارات بسهولة.</p>
+        <div class="search-box">
+          <span>⌕</span><input id="searchInput" type="search" placeholder="ماذا تبحث عنه؟ مثال: صيانة جوالات">
+          <button id="searchBtn">ابحث</button>
+        </div>
+        <div class="hero-note">نسخة تجريبية — بيانات العرض أمثلة قابلة للتغيير.</div>
+      </div>
+      <div class="hero-art" aria-label="رسم توضيحي">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="pin">⌖</div><div class="float-card card-a">✦ خيارات متنوعة</div>
+        <div class="float-card card-b">✓ اكتشف بسهولة</div><div class="mini-dot"></div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">ابدأ من هنا</span><h2>تصفح حسب المجال</h2></div><span class="muted">اختر التصنيف المناسب</span></div>
+      <div class="categories" id="categoryList">
+        <button class="category active" data-category="الكل"><b>✧</b>الكل</button>
+        <button class="category" data-category="تقنية"><b>⌘</b>تقنية</button>
+        <button class="category" data-category="منزل"><b>⌂</b>المنزل</button>
+        <button class="category" data-category="تعليم"><b>▤</b>تعليم</button>
+        <button class="category" data-category="طعام"><b>♨</b>طعام</button>
+        <button class="category" data-category="تصميم"><b>✎</b>تصميم</button>
+      </div>
+    </section>
+
+    <section class="section" id="listings">
+      <div class="section-heading"><div><span class="eyebrow">اختيارات تستحق الاكتشاف</span><h2>أنشطة وخدمات مقترحة</h2></div><span class="result-count" id="resultCount"></span></div>
+      <div class="listing-grid" id="listingGrid"></div>
+      <p class="empty hidden" id="emptyState">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</p>
+    </section>
+
+    <section class="how" id="how">
+      <div><span class="eyebrow">ببساطة</span><h2>كيف يعمل قريب؟</h2><p>نرتب لك الخيارات في مكان واحد لتصل إلى ما تحتاجه دون بحث طويل.</p></div>
+      <div class="steps"><article><b>01</b><h3>ابحث</h3><p>اكتب اسم الخدمة أو اختر مجالاً.</p></article><article><b>02</b><h3>استكشف</h3><p>تعرّف على الخيارات وتفاصيل كل نشاط.</p></article><article><b>03</b><h3>تواصل</h3><p>استخدم وسيلة التواصل التي يضيفها صاحب النشاط.</p></article></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">ق</span><span>قريب<small>كل ما تحتاجه حولك</small></span></a><span>نسخة أولية قيد التطوير © 2027</span></footer>
+
+  <dialog id="listingDialog">
+    <form method="dialog" class="dialog-head"><h2 id="dialogTitle">تفاصيل النشاط</h2><button class="close-btn" aria-label="إغلاق">×</button></form>
+    <div id="dialogBody"></div>
+  </dialog>
+  <dialog id="addDialog">
+    <form id="addForm">
+      <div class="dialog-head"><h2>أضف نشاطاً تجريبياً</h2><button type="button" class="close-btn" id="closeAdd">×</button></div>
+      <label>اسم النشاط<input name="name" required maxlength="60" placeholder="مثال: عالم التقنية"></label>
+      <label>التصنيف<select name="category"><option>تقنية</option><option>منزل</option><option>تعليم</option><option>طعام</option><option>تصميم</option></select></label>
+      <label>وصف مختصر<textarea name="description" required maxlength="180" placeholder="ماذا يقدم هذا النشاط؟"></textarea></label>
+      <label>المدينة أو المنطقة<input name="location" required placeholder="مثال: صنعاء"></label>
+      <label>رقم التواصل (اختياري)<input name="phone" inputmode="tel" placeholder="رقم التواصل"></label>
+      <button class="primary-btn" type="submit">إضافة إلى العرض التجريبي</button>
+      <p class="form-note">تُحفظ الإضافة على هذا الجهاز فقط في هذه النسخة.</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
